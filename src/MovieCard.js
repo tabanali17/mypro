@@ -1,19 +1,47 @@
-import React from 'react';
-import './App.css'; 
+import React from "react";
+import Card from "react-bootstrap/Card";
+import Button from "react-bootstrap/Button";
 
-const MovieCard = ({ title, description, image }) => {
+function MovieCard({ image, name, title }) {
   return (
-    <div className="movie-card">
-      <div className="card-img-wrapper">
-        <img src={image} alt={title} />
+    <Card className="movie-card h-100">
+      <div className="movie-image-wrapper">
+        <Card.Img
+          variant="top"
+          src={image}
+          className="movie-image"
+        />
+
+        <span className="hd-badge">HD</span>
       </div>
-      <div className="card-body">
-        <h5 className="card-title">{title}</h5>
-        <p className="card-text">{description}</p>
-        <button className="watch-btn">Watch Now</button>
-      </div>
-    </div>
+
+      <Card.Body>
+        <Card.Title className="movie-name">
+          {name}
+        </Card.Title>
+
+        <p className="movie-title">
+          {title}
+        </p>
+
+        <div className="rating">
+          ★★★★★
+        </div>
+
+        <p className="movie-genre">
+          Action • Drama • Entertainment
+        </p>
+
+        <Button className="watch-btn">
+          ▶ Watch Now
+        </Button>
+      </Card.Body>
+
+      <Card.Footer className="movie-footer">
+        Trending Movie
+      </Card.Footer>
+    </Card>
   );
-};
+}
 
 export default MovieCard;

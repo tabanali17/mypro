@@ -1,52 +1,47 @@
+import React from "react";
 import Navbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
-import Badge from "react-bootstrap/Badge";
-import { Link } from "react-router-dom";
+import Button from "react-bootstrap/Button";
 
 function MyNavbar() {
   return (
-    <Navbar bg="dark" variant="dark" expand="lg" className="py-3">
-      <Container>
-        {/* Logo */}
-        <Navbar.Brand as={Link} to="/" className="fw-bold fs-3">
-          🛒 ShopEasy
+    <Navbar
+      expand="lg"
+      className="netflix-navbar"
+      sticky="top"
+    >
+      <Container fluid>
+        <Navbar.Brand href="/" className="netflix-logo">
+          NETFLIX
         </Navbar.Brand>
 
-        <Navbar.Toggle aria-controls="navbar-nav" />
+        <Navbar.Toggle aria-controls="main-navbar" />
 
-        <Navbar.Collapse id="navbar-nav">
-          <Nav className="ms-auto align-items-center">
+        <Navbar.Collapse id="main-navbar">
+          <Nav className="mx-auto navbar-links">
+            <Nav.Link href="/">Home</Nav.Link>
 
-            <Nav.Link as={Link} to="/">
-              Home
+            <Nav.Link href="#hollywood">
+              Hollywood
             </Nav.Link>
 
-            <Nav.Link as={Link} to="/products">
-              Products
+            <Nav.Link href="#bollywood">
+              Bollywood
             </Nav.Link>
 
-            <Nav.Link as={Link} to="/categories">
-              Categories
+            <Nav.Link href="#lollywood">
+              Lollywood
             </Nav.Link>
 
-            <Nav.Link as={Link} to="/about">
-              About
+            <Nav.Link href="/add-movie">
+              Add Movie
             </Nav.Link>
-
-            <Nav.Link as={Link} to="/contact">
-              Contact
-            </Nav.Link>
-
-            {/* Cart */}
-            <Nav.Link as={Link} to="/cart" className="ms-3">
-              🛒 Cart{" "}
-              <Badge bg="warning" text="dark">
-                0
-              </Badge>
-            </Nav.Link>
-
           </Nav>
+
+          <Button className="signin-btn">
+            Sign In
+          </Button>
         </Navbar.Collapse>
       </Container>
     </Navbar>

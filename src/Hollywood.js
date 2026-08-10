@@ -1,61 +1,82 @@
+import React from "react";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
+import MovieCard from "./MovieCard";
 
-import Movie from "./Movie";
-
-import Avengers from "./assets/images/Avengers.jpg";
-import Batman from "./assets/images/Batman.jpg";
-import SpiderMan from "./assets/images/SpiderMan.jpg";
-import IronMan from "./assets/images/IronMan.jpg";
+import avengersImg from "./assets/images/Avengers.jpg";
+import batmanImg from "./assets/images/Batman.jpg";
+import ironManImg from "./assets/images/IronMan.jpg";
+import fastImg from "./assets/images/Fast and Furious 7.jpg";
+import jurassicImg from "./assets/images/jurassic.jpg";
+import minionsImg from "./assets/images/minions.jpg";
+import spiderManImg from "./assets/images/SpiderMan.jpg";
 
 function Hollywood() {
+  const movies = [
+    {
+      image: avengersImg,
+      name: "Avengers",
+      title: "The Avengers",
+    },
+    {
+      image: batmanImg,
+      name: "Batman",
+      title: "The Dark Knight",
+    },
+    {
+      image: ironManImg,
+      name: "Iron Man",
+      title: "Iron Man",
+    },
+    {
+      image: fastImg,
+      name: "Fast & Furious 7",
+      title: "Fast & Furious 7",
+    },
+    {
+      image: jurassicImg,
+      name: "Jurassic",
+      title: "Jurassic World",
+    },
+    {
+      image: minionsImg,
+      name: "Minions",
+      title: "Minions",
+    },
+    {
+      image: spiderManImg,
+      name: "Spider-Man",
+      title: "Spider-Man",
+    },
+  ];
+
   return (
-    <Container fluid className="py-5 bg-dark">
-      <Container>
-        <h1 className="text-white mb-4 fw-bold">
+    <section className="movie-section" id="hollywood">
+      <Container fluid>
+        <h2 className="section-title">
           Hollywood Movies
-        </h1>
+        </h2>
 
         <Row className="g-4">
-          <Col xl={3} lg={3} md={6} sm={6} xs={12}>
-            <Movie
-              img={Avengers}
-              title="Avengers"
-              detail="Marvel Superhero Movie"
-              link="https://www.youtube.com/results?search_query=Avengers+Trailer"
-            />
-          </Col>
-
-          <Col xl={3} lg={3} md={6} sm={6} xs={12}>
-            <Movie
-              img={Batman}
-              title="Batman"
-              detail="DC Superhero Movie"
-              link="https://www.youtube.com/results?search_query=Batman+Trailer"
-            />
-          </Col>
-
-          <Col xl={3} lg={3} md={6} sm={6} xs={12}>
-            <Movie
-              img={SpiderMan}
-              title="Spider-Man"
-              detail="Marvel Hero"
-              link="https://www.youtube.com/results?search_query=Spider-Man+Trailer"
-            />
-          </Col>
-
-          <Col xl={3} lg={3} md={6} sm={6} xs={12}>
-            <Movie
-              img={IronMan}
-              title="Iron Man"
-              detail="Tony Stark"
-              link="https://www.youtube.com/results?search_query=Iron+Man+Trailer"
-            />
-          </Col>
+          {movies.map((movie, index) => (
+            <Col
+              key={index}
+              xs={12}
+              sm={6}
+              md={4}
+              lg={3}
+            >
+              <MovieCard
+                image={movie.image}
+                name={movie.name}
+                title={movie.title}
+              />
+            </Col>
+          ))}
         </Row>
       </Container>
-    </Container>
+    </section>
   );
 }
 

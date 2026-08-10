@@ -1,101 +1,157 @@
-import { Container, Row, Col } from "react-bootstrap";
+import React from "react";
 
-function Footer() {
+function Footer({ onAddMovie }) {
   return (
-    <footer className="bg-dark text-light pt-5 mt-5">
-      <Container>
-        <Row className="gy-4">
+    <footer className="netflix-footer">
 
-          {/* Logo */}
-          <Col md={4}>
-            <h2 className="text-warning fw-bold">🛒 ShopEasy</h2>
-            <p className="text-light">
-              ShopEasy is your trusted online shopping destination.
-              We provide quality products with secure payment and
-              fast delivery.
-            </p>
+      {/* ONLY FOOTER CONTAINER */}
+      <div className="container">
 
-            <div className="fs-3">
-              <a href="https://facebook.com" className="text-light me-3">
-                <i className="bi bi-facebook"></i>
-              </a>
+        {/* FOOTER TOP */}
+        <div className="footer-top">
 
-              <a href="https://instagram.com" className="text-light me-3">
-                <i className="bi bi-instagram"></i>
-              </a>
+          <div className="footer-logo">
+            NETFLIX
+          </div>
 
-              <a href="https://twitter.com" className="text-light me-3">
-                <i className="bi bi-twitter-x"></i>
-              </a>
+          <p>
+            Your ultimate movie destination. Watch Hollywood,
+            Bollywood and Lollywood movies all in one place.
+          </p>
 
-              <a href="https://youtube.com" className="text-light">
-                <i className="bi bi-youtube"></i>
-              </a>
-            </div>
-          </Col>
-
-          {/* Quick Links */}
-          <Col md={4}>
-            <h4 className="text-warning">Quick Links</h4>
-
-            <ul className="list-unstyled">
-
-              <li className="mb-2">
-                <a href="/" className="text-light text-decoration-none">
-                  Home
-                </a>
-              </li>
-
-              <li className="mb-2">
-                <a href="/categories" className="text-light text-decoration-none">
-                  Categories
-                </a>
-              </li>
-
-              <li className="mb-2">
-                <a href="#" className="text-light text-decoration-none">
-                  About
-                </a>
-              </li>
-
-              <li className="mb-2">
-                <a href="#" className="text-light text-decoration-none">
-                  Contact
-                </a>
-              </li>
-
-            </ul>
-          </Col>
-
-          {/* Contact */}
-          <Col md={4}>
-            <h4 className="text-warning">Contact Us</h4>
-
-            <p>
-              <i className="bi bi-geo-alt-fill me-2 text-warning"></i>
-              Karachi, Pakistan
-            </p>
-
-            <p>
-              <i className="bi bi-envelope-fill me-2 text-warning"></i>
-              info@shopeasy.com
-            </p>
-
-            <p>
-              <i className="bi bi-telephone-fill me-2 text-warning"></i>
-              +92 300 1234567
-            </p>
-          </Col>
-
-        </Row>
-
-        <hr className="border-secondary mt-4" />
-
-        <div className="text-center pb-3">
-          © 2026 <span className="text-warning">ShopEasy</span>. All Rights Reserved.
         </div>
 
-      </Container>
+        <div className="footer-divider"></div>
+
+        {/* FOOTER COLUMNS */}
+        <div className="row footer-columns">
+
+          {/* MOVIES */}
+          <div className="col-md-4 footer-column">
+
+            <h4>MOVIES</h4>
+
+            <a href="#movies">
+              🎬 All Movies
+            </a>
+
+            <a href="#hollywood">
+              🎥 Hollywood
+            </a>
+
+            <a href="#bollywood">
+              🎞️ Bollywood
+            </a>
+
+            <a href="#lollywood">
+              🎭 Lollywood
+            </a>
+
+          </div>
+
+          {/* USEFUL LINKS */}
+          <div className="col-md-4 footer-column">
+
+            <h4>USEFUL LINKS</h4>
+
+            <a href="#home">
+              🏠 Home
+            </a>
+
+            <a href="#movies">
+              🎬 Movies
+            </a>
+
+            <button
+              type="button"
+              onClick={onAddMovie}
+            >
+              ＋ Add Movie
+            </button>
+
+            <a href="#about">
+              ℹ️ About
+            </a>
+
+          </div>
+
+          {/* CONTACT */}
+          <div className="col-md-4 footer-column">
+
+            <h4>CONTACT</h4>
+
+            <span>
+              📍 Karachi, Pakistan
+            </span>
+
+            <span>
+              ✉️ info@netflixmovie.com
+            </span>
+
+            <span>
+              📞 +92 300 1234567
+            </span>
+
+            <span>
+              🎬 Netflix Movie App
+            </span>
+
+          </div>
+
+        </div>
+
+        {/* SOCIAL ICONS */}
+        <div className="footer-social">
+
+          <a
+            href="https://www.facebook.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            f
+          </a>
+
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            ◎
+          </a>
+
+          <a
+            href="https://www.youtube.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            ▶
+          </a>
+
+          <a
+            href="https://www.tiktok.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            ♪
+          </a>
+
+        </div>
+
+        {/* COPYRIGHT */}
+        <div className="footer-bottom">
+
+          <p>
+            © 2026 Netflix Movie App — All Rights Reserved.
+          </p>
+
+          <p>
+            Made with ❤️ for Movie Lovers
+          </p>
+
+        </div>
+
+      </div>
+
     </footer>
   );
 }

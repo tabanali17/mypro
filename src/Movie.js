@@ -2,39 +2,50 @@ import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 
 function Movie({ img, title, detail, link }) {
+
   return (
-    <Card
-      className="h-100 bg-dark text-white border-0 shadow"
-      style={{
-        borderRadius: "12px",
-        overflow: "hidden",
-      }}
-    >
-      <Card.Img
-        variant="top"
-        src={img}
-        style={{
-          height: "220px",
-          objectFit: "cover",
-        }}
-      />
+    <Card className="movie-card h-100">
 
-      <Card.Body className="text-center d-flex flex-column">
-        <Card.Title>{title}</Card.Title>
+      <div className="movie-image-wrapper">
 
-        <Card.Text className="text-light">
+        <Card.Img
+          src={img}
+          alt={title}
+          className="movie-image"
+        />
+
+        <div className="movie-overlay">
+          <Button
+            href={link}
+            variant="danger"
+            className="w-100"
+          >
+            ▶ Watch Now
+          </Button>
+        </div>
+
+      </div>
+
+      <Card.Body>
+
+        <Card.Title>
+          {title}
+        </Card.Title>
+
+        <p className="movie-description">
           {detail}
-        </Card.Text>
+        </p>
 
         <Button
-          variant="danger"
           href={link}
-          target="_blank"
-          className="mt-auto"
+          variant="danger"
+          className="w-100"
         >
           Watch Now
         </Button>
+
       </Card.Body>
+
     </Card>
   );
 }
